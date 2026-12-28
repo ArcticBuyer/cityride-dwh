@@ -1,0 +1,10 @@
+version: 2
+
+snapshots:
+  - name: snap_clients
+    relation: source('raw', 'clients')
+
+    config:
+      unique_key: client_id
+      strategy: timestamp
+      updated_at: updated_at

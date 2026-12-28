@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_clients
+    columns:
+      - name: client_id
+        tests:
+          - unique
+          - not_null
+
+      - name: registered_at
+        tests:
+          - not_null
+          - not_in_future
+
+      - name: updated_at
+        tests:
+          - not_null
+
+
+  - name: stg_stations
+    columns:
+      - name: station_code
+        tests:
+          - unique
+          - not_null
+
+
+  - name: stg_rides
+    columns:
+      - name: ride_id
+        tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clients')
+                field: client_id
+
+      - name: station_code
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stations')
+                field: station_code
+
+      - name: ride_date
+        tests:
+          - not_null
+          - not_in_future
+
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['completed', 'cancelled', 'in_progress']
+
+      - name: amount
+        tests:
+          - not_null:
+              config:
+                where: "status = 'completed'"
