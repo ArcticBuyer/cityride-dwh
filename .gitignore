@@ -1,0 +1,19 @@
+# Local configuration
+.env
+.env.*
+profiles.yml
+.user.yml
+*.pem
+*.key
+
+# Generated files
+target/
+logs/
+dbt_packages/
+*.log
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
