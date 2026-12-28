@@ -1,5 +1,3 @@
--- Только для отдельной пустой тестовой базы. Существующую схему raw сохраняем.
-BEGIN;
 CREATE SCHEMA raw;
 
 CREATE TABLE raw.clients (
@@ -70,4 +68,3 @@ INSERT INTO raw.rides (ride_id, client_id, station_code, ride_date, status, amou
 (23, 6, 'ST-02', '2025-11-06', 'COMPLETED', 220, '2025-11-06 11:15:00'),
 (24, 8, 'ST-04', '2025-11-07', 'completed ', 490, '2025-11-07 14:50:00');
 
-COMMIT;
